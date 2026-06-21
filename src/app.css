@@ -1,0 +1,185 @@
+:root {
+  --bg-primary: #e0e0e0;
+  --bg-secondary: #c0c0c0;
+  --bg-tertiary: #d0d0d0;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+  
+  --cell-hidden-bg: linear-gradient(135deg, #c0c0c0 0%, #a0a0a0 100%);
+  --cell-hidden-border-top: #ffffff;
+  --cell-hidden-border-left: #ffffff;
+  --cell-hidden-border-right: #808080;
+  --cell-hidden-border-bottom: #808080;
+  
+  --cell-revealed-bg: #d0d0d0;
+  --cell-revealed-border: #999999;
+  
+  --cell-mine-bg: #ff4444;
+  
+  --border-light: #ffffff;
+  --border-dark: #7b7b7b;
+  
+  --num-1: #0000ff;
+  --num-2: #008000;
+  --num-3: #ff0000;
+  --num-4: #000080;
+  --num-5: #800000;
+  --num-6: #008080;
+  --num-7: #000000;
+  --num-8: #808080;
+  
+  --highlight-color: #e6f3ff;
+  
+  --counter-bg: #000000;
+  --counter-text: #ff0000;
+  
+  --btn-bg: #c0c0c0;
+  --btn-border-top: #ffffff;
+  --btn-border-left: #ffffff;
+  --btn-border-right: #7b7b7b;
+  --btn-border-bottom: #7b7b7b;
+  
+  --header-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --header-text: #ffffff;
+}
+
+.theme-modern {
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eeeeee;
+  --text-primary: #212121;
+  --text-secondary: #424242;
+  --text-muted: #757575;
+  
+  --cell-hidden-bg: linear-gradient(145deg, #e0e0e0, #bdbdbd);
+  --cell-hidden-border-top: transparent;
+  --cell-hidden-border-left: transparent;
+  --cell-hidden-border-right: transparent;
+  --cell-hidden-border-bottom: transparent;
+  
+  --cell-revealed-bg: #fafafa;
+  --cell-revealed-border: #e0e0e0;
+  
+  --cell-mine-bg: #ff5252;
+  
+  --border-light: transparent;
+  --border-dark: transparent;
+  
+  --highlight-color: #e3f2fd;
+  
+  --counter-bg: #263238;
+  --counter-text: #ff5252;
+  
+  --btn-bg: #ffffff;
+  --btn-border-top: transparent;
+  --btn-border-left: transparent;
+  --btn-border-right: transparent;
+  --btn-border-bottom: transparent;
+  
+  --header-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --header-text: #ffffff;
+}
+
+.dark {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-muted: #9e9e9e;
+  
+  --cell-hidden-bg: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+  --cell-hidden-border-top: #4a4a4a;
+  --cell-hidden-border-left: #4a4a4a;
+  --cell-hidden-border-right: #1a1a1a;
+  --cell-hidden-border-bottom: #1a1a1a;
+  
+  --cell-revealed-bg: #2a2a2a;
+  --cell-revealed-border: #3a3a3a;
+  
+  --cell-mine-bg: #d32f2f;
+  
+  --border-light: #4a4a4a;
+  --border-dark: #1a1a1a;
+  
+  --num-1: #64b5f6;
+  --num-2: #81c784;
+  --num-3: #e57373;
+  --num-4: #7986cb;
+  --num-5: #ffb74d;
+  --num-6: #4dd0e1;
+  --num-7: #e0e0e0;
+  --num-8: #9e9e9e;
+  
+  --highlight-color: #1a237e;
+  
+  --counter-bg: #000000;
+  --counter-text: #ff5252;
+  
+  --btn-bg: #333333;
+  --btn-border-top: #444444;
+  --btn-border-left: #444444;
+  --btn-border-right: #222222;
+  --btn-border-bottom: #222222;
+  
+  --header-gradient: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+  --header-text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #64b5f6;
+}
+
+::selection {
+  background: #0066cc;
+  color: white;
+}
+
+.dark ::selection {
+  background: #64b5f6;
+  color: #121212;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
