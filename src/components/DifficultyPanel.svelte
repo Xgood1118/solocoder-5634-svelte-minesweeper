@@ -1,6 +1,7 @@
 <script>
   import { game } from '$lib/gameStore.js'
   import { DifficultyPresets } from '$lib/constants.js'
+  import { formatUTCDate } from '$lib/utils.js'
   
   let showCustom = false
   let customWidth = 16
@@ -9,6 +10,7 @@
   
   $: currentDifficulty = $game.difficulty
   $: isDaily = $game.isDailyChallenge
+  $: utcDate = formatUTCDate()
   
   function selectDifficulty(key) {
     game.newGame(key, false)
@@ -96,8 +98,10 @@
     aria-pressed={isDaily}
   >
     <span class="daily-icon">📅</span>
-    <span class="daily-text">每日挑战</span>
-    <span class="daily-desc">每天同一道题</span>
+    <div class="daily-info">
+      <span class="daily-text">每日挑战</span>
+      <span class="daily-desc">全球同一题 · {utcDate}</span>
+    </div>
   </button>
 </div>
 
@@ -216,18 +220,25 @@
     border-color: #4527a0 #9fa8da #9fa8da #4527a0;
   }
   
+  .daily-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+  }
+  
   .daily-icon {
     font-size: 24px;
   }
   
   .daily-text {
-    flex: 1;
-    text-align: left;
+    font-weight: bold;
   }
   
   .daily-desc {
     font-size: 11px;
-    opacity: 0.8;
+    opacity: 0.9;
     font-weight: normal;
   }
 </style>

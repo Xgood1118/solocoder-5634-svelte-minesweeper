@@ -9,6 +9,7 @@
   import Leaderboard from '$components/Leaderboard.svelte'
   import StatsPanel from '$components/StatsPanel.svelte'
   import GameOverModal from '$components/GameOverModal.svelte'
+  import { onMount } from 'svelte'
   
   let activePanel = 'difficulty'
   let showModal = false
@@ -17,6 +18,8 @@
   $: isPaused = status === GameStatus.PAUSED
   $: isDaily = $game.isDailyChallenge
   $: difficulty = $game.difficulty
+  $: darkMode = $settings.darkMode
+  $: theme = $settings.theme
   
   $: difficultyName = {
     easy: '简单',
@@ -24,6 +27,32 @@
     hard: '困难',
     custom: '自定义'
   }[difficulty] || difficulty
+  
+  $: {
+    const html = document.documentElement
+    const body = document.body
+    
+    if (darkMode) {
+      html.classList.add('dark')
+      body.classList.add('dark')
+    } else {
+      html.classList.remove('dark')
+      body.classList.remove('dark')
+    }
+    
+    html.classList.remove('theme-classic', 'theme-modern')
+    body.classList.remove('theme-classic', 'theme-modern')
+    html.classList.add(`theme-${theme}`)
+    body.classList.add(`theme-${theme}`)
+  }
+  
+  onMount(() => {
+    // 确保初始主题正确应用
+    document.documentElement.classList.toggle('dark', darkMode)
+    document.body.classList.toggle('dark', darkMode)
+    document.documentElement.classList.add(`theme-${theme}`)
+    document.body.classList.add(`theme-${theme}`)
+  })
   
   function handleModalClose() {
     showModal = false
@@ -38,7 +67,7 @@
   }
 </script>
 
-<div class="app {$settings.darkMode ? 'dark' : ''} theme-{$settings.theme}">
+<div class="app">
   <header class="app-header">
     <h1 class="app-title">💣 扫雷 Minesweeper</h1>
     <p class="app-subtitle">经典玩法 · 现代体验</p>
@@ -132,25 +161,17 @@
 <style>
   .app {
     min-height: 100vh;
-    background: #e0e0e0;
-    color: #000;
+    background: var(--bg-primary);
+    color: var(--text-primary);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-  
-  .app.dark {
-    background: #1a1a1a;
-    color: #fff;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
   
   .app-header {
     text-align: center;
     padding: 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-  }
-  
-  .dark .app-header {
-    background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+    background: var(--header-gradient);
+    color: var(--header-text);
   }
   
   .app-title {
@@ -191,27 +212,18 @@
     font-size: 12px;
     border: 2px solid;
     border-bottom: none;
-    border-color: #ffffff #7b7b7b #7b7b7b #ffffff;
-    background: #a0a0a0;
+    border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+    background: var(--bg-tertiary);
     cursor: pointer;
     font-family: inherit;
     font-weight: bold;
     border-radius: 4px 4px 0 0;
-  }
-  
-  .dark .panel-tab {
-    background: #333;
-    border-color: #555 #111 #111 #555;
-    color: #ccc;
+    color: var(--text-primary);
+    transition: background-color 0.2s, color 0.2s;
   }
   
   .panel-tab.active {
-    background: #c0c0c0;
-  }
-  
-  .dark .panel-tab.active {
-    background: #444;
-    color: #fff;
+    background: var(--bg-secondary);
   }
   
   .panel-content {
@@ -232,16 +244,13 @@
   .difficulty-badge {
     display: inline-block;
     padding: 6px 16px;
-    background: #c0c0c0;
+    background: var(--bg-secondary);
     border: 2px solid;
-    border-color: #ffffff #7b7b7b #7b7b7b #ffffff;
+    border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
     font-weight: bold;
     font-size: 14px;
-  }
-  
-  .dark .difficulty-badge {
-    background: #444;
-    border-color: #666 #222 #222 #666;
+    color: var(--text-primary);
+    transition: background-color 0.2s, color 0.2s;
   }
   
   .game-wrapper {
@@ -258,16 +267,13 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(192, 192, 192, 0.95);
+    background: var(--bg-secondary);
+    opacity: 0.95;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     z-index: 10;
-  }
-  
-  .dark .pause-overlay {
-    background: rgba(30, 30, 30, 0.95);
   }
   
   .pause-text {
@@ -278,11 +284,7 @@
   
   .pause-hint {
     font-size: 14px;
-    color: #666;
-  }
-  
-  .dark .pause-hint {
-    color: #aaa;
+    color: var(--text-muted);
   }
   
   .game-tips {
@@ -294,9 +296,10 @@
     font-size: 13px;
     max-width: 500px;
     text-align: center;
+    color: #000;
   }
   
-  .dark .game-tips {
+  :global(.dark) .game-tips {
     background: #3e3b00;
     border-color: #7c7400;
     color: #e6c200;
@@ -309,12 +312,8 @@
   .app-footer {
     text-align: center;
     padding: 20px;
-    color: #666;
+    color: var(--text-muted);
     font-size: 13px;
-  }
-  
-  .dark .app-footer {
-    color: #888;
   }
   
   .app-footer p {

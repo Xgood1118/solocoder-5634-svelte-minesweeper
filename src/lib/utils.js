@@ -8,7 +8,12 @@ export function seededRandom(seed) {
 
 export function getDailySeed() {
   const now = new Date()
-  return now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate()
+  return now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate()
+}
+
+export function formatUTCDate() {
+  const now = new Date()
+  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')} (UTC)`
 }
 
 export function formatTime(seconds) {

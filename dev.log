@@ -9,3 +9,44 @@
 [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
 02:47:02 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/components/GameOverModal.svelte:68:4 A11y: Non-interactive element <div> should not be assigned mouse or keyboard event listeners.
 [33mThe file does not exist at "D:/work01/SoloCoder/5634-svelte-minesweeper/node_modules/.vite/deps/echarts.js" which is in the optimize deps directory. The dependency might be incompatible with the dep optimizer. Try adding it to `optimizeDeps.exclude`.[39m
+[2m04:53:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Cell.svelte[22m
+[2m04:53:49[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Cell.svelte[22m
+[2m04:54:02[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Cell.svelte[22m
+[2m04:54:09[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Cell.svelte[22m
+[2m04:55:22[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.svelte, /src/App.svelte?svelte&type=style&lang.css[22m
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:167:2 Unused CSS selector ".app.dark"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:179:2 Unused CSS selector ".dark .app-header"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:229:2 Unused CSS selector ".dark .panel-tab"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:239:2 Unused CSS selector ".dark .panel-tab.active"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:269:2 Unused CSS selector ".dark .difficulty-badge"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:296:2 Unused CSS selector ".dark .pause-overlay"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:311:2 Unused CSS selector ".dark .pause-hint"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:326:2 Unused CSS selector ".dark .game-tips"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:343:2 Unused CSS selector ".dark .app-footer"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:167:2 Unused CSS selector ".app.dark"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:179:2 Unused CSS selector ".dark .app-header"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:229:2 Unused CSS selector ".dark .panel-tab"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:239:2 Unused CSS selector ".dark .panel-tab.active"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:269:2 Unused CSS selector ".dark .difficulty-badge"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:296:2 Unused CSS selector ".dark .pause-overlay"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:311:2 Unused CSS selector ".dark .pause-hint"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:326:2 Unused CSS selector ".dark .game-tips"
+04:55:23 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:343:2 Unused CSS selector ".dark .app-footer"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:167:2 Unused CSS selector ".app.dark"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:179:2 Unused CSS selector ".dark .app-header"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:229:2 Unused CSS selector ".dark .panel-tab"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:239:2 Unused CSS selector ".dark .panel-tab.active"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:269:2 Unused CSS selector ".dark .difficulty-badge"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:296:2 Unused CSS selector ".dark .pause-overlay"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:311:2 Unused CSS selector ".dark .pause-hint"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:326:2 Unused CSS selector ".dark .game-tips"
+04:55:36 [vite-plugin-svelte] D:/work01/SoloCoder/5634-svelte-minesweeper/src/App.svelte:343:2 Unused CSS selector ".dark .app-footer"
+[2m04:56:34[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/app.css[22m
+[2m04:56:34[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/app.css[22m
+[2m04:57:09[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.svelte, /src/components/GameHeader.svelte, /src/components/DifficultyPanel.svelte, /src/components/Board.svelte, /src/components/GameOverModal.svelte, /src/components/Leaderboard.svelte, /src/components/Cell.svelte, /src/components/StatsPanel.svelte[22m
+[2m04:57:10[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.svelte, /src/components/GameHeader.svelte, /src/components/DifficultyPanel.svelte, /src/components/Board.svelte, /src/components/GameOverModal.svelte, /src/components/Leaderboard.svelte, /src/components/Cell.svelte, /src/components/StatsPanel.svelte[22m
+[2m04:57:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/DifficultyPanel.svelte[22m
+[2m04:57:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/DifficultyPanel.svelte[22m
+[2m04:57:59[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/DifficultyPanel.svelte?svelte&type=style&lang.css[22m
+[2m05:00:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.svelte?svelte&type=style&lang.css[22m
+[2m05:04:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.svelte[22m

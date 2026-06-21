@@ -60,25 +60,30 @@
     game.setHoveredCell(null)
   }
   
-  $: numberClass = cell.state === CellState.REVEALED && cell.adjacentMines > 0 
-    ? `num-${cell.adjacentMines}` 
-    : ''
+  $: {
+    numberClass = cell.state === CellState.REVEALED && cell.adjacentMines > 0 
+      ? `num-${cell.adjacentMines}` 
+      : ''
+      
+    isRevealed = cell.state === CellState.REVEALED
+    isFlagged = cell.state === CellState.FLAGGED
+    isQuestioned = cell.state === CellState.QUESTIONED
+    isMine = cell.isMine && isRevealed
     
-  $: isRevealed = cell.state === CellState.REVEALED
-  $: isFlagged = cell.state === CellState.FLAGGED
-  $: isQuestioned = cell.state === CellState.QUESTIONED
-  $: isMine = cell.isMine && isRevealed
-  
-  $: ariaLabel = getAriaLabel()
-  
-  function getAriaLabel() {
-    if (isFlagged) return '旗帜标记'
-    if (isQuestioned) return '疑问标记'
-    if (isRevealed && isMine) return '地雷'
-    if (isRevealed && cell.adjacentMines > 0) return `周围有 ${cell.adjacentMines} 颗雷`
-    if (isRevealed) return '已打开的空白格'
-    return '未打开的格子'
+    if (isFlagged) ariaLabel = '旗帜标记，右键可取消'
+    else if (isQuestioned) ariaLabel = '疑问标记，右键可切换'
+    else if (isRevealed && isMine) ariaLabel = '地雷，游戏结束'
+    else if (isRevealed && cell.adjacentMines > 0) ariaLabel = `已打开，周围有 ${cell.adjacentMines} 颗雷`
+    else if (isRevealed) ariaLabel = '已打开的空白格，无雷'
+    else ariaLabel = `第 ${cell.y + 1} 行第 ${cell.x + 1} 列，未打开的格子`
   }
+  
+  let numberClass = ''
+  let isRevealed = false
+  let isFlagged = false
+  let isQuestioned = false
+  let isMine = false
+  let ariaLabel = '未打开的格子'
 </script>
 
 <button
@@ -96,9 +101,8 @@
   on:dblclick={handleDoubleClick}
   on:mousedown={handleMouseDown}
   on:mouseup={handleMouseUp}
-  on:mouseleave={handleMouseLeave}
   on:mouseenter={handleMouseEnter}
-  on:mouseleave={handleMouseLeaveCell}
+  on:mouseleave={() => { handleMouseLeave(); handleMouseLeaveCell(); }}
   on:touchstart={handleTouchStart}
   on:touchend={handleTouchEnd}
   aria-label={ariaLabel}
